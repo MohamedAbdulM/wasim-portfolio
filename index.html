@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Wasim — Web Developer & Programmer</title>
+    <meta name="description"
+        content="Full-stack PHP development, e-commerce systems, and database & legacy migration — for businesses that need their backend to just work.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ============================================
+   TOKENS & CORE DESIGN SYSTEM
+   ============================================ */
+        :root {
+            --ink: #0A111A;
+            --ink-deep: #05090F;
+            --paper: #121E2C;
+            --paper-white: #FFFFFF;
+            --text-on-dark: #F3F1EA;
+            --text-on-dark-soft: #A2B1C2;
+            --text-on-light: #111822;
+            --slate: #64748B;
+            --slate-soft: #475569;
+            --gold: #C9952F;
+            --gold-bright: #E0B055;
+            --gold-glow: rgba(224, 176, 85, 0.15);
+            --gold-deep: #8C5F18;
+            --border-soft: rgba(14, 27, 43, 0.08);
+            --border-on-dark: rgba(233, 230, 221, 0.1);
+
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'IBM Plex Sans', -apple-system, Helvetica, Arial, sans-serif;
+            --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 16px;
+            --space-4: 24px;
+            --space-5: 40px;
+            --space-6: 64px;
+            --space-7: 96px;
+            --space-8: 128px;
+
+            --max-w: 1200px;
+            --radius-premium: 12px;
+        }
+
+        /* ============================================
+   RESET / BASE
+   ============================================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--ink-deep);
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            color: var(--text-on-dark-soft);
+            background: var(--ink-deep);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin: 0;
+            font-family: var(--font-display);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-on-dark);
+        }
+
+        p {
+            margin: 0;
+        }
+
+        section {
+            position: relative;
+        }
+
+        .container {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding-left: var(--space-4);
+            padding-right: var(--space-4);
+        }
+
+        @media (min-width:780px) {
+            .container {
+                padding-left: var(--space-6);
+                padding-right: var(--space-6);
+            }
+        }
+
+        /* Eyebrows & Typography */
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: var(--space-3);
+            padding-top: 10px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 20px;
+            height: 1px;
+            background: var(--gold-bright);
+            display: inline-block;
+        }
+
+        .on-light .eyebrow {
+            color: var(--gold-deep);
+        }
+
+        .on-light .eyebrow::before {
+            background: var(--gold-deep);
+        }
+
+        .section-head {
+            max-width: 680px;
+            margin-bottom: var(--space-6);
+        }
+
+        .section-head h2 {
+            font-size: clamp(2rem, 1.3rem + 2.2vw, 2.8rem);
+            line-height: 1.2;
+        }
+
+        /* Buttons Upgrade */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            padding: 14px 30px;
+            border-radius: var(--radius-premium);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all .25s cubic-bezier(0.16, 1, 0.3, 1);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--gold-bright);
+            color: var(--ink-deep);
+            font-weight: 600;
+            box-shadow: 0 4px 20px var(--gold-glow);
+        }
+
+        .btn-primary:hover {
+            background: var(--text-on-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-outline {
+            border-color: var(--border-on-dark);
+            color: var(--text-on-dark);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold-bright);
+            color: var(--gold-bright);
+            background: var(--gold-glow);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline.on-light {
+            border-color: rgba(14, 27, 43, 0.2);
+            color: var(--text-on-light);
+        }
+
+        .btn-outline.on-light:hover {
+            border-color: var(--gold-deep);
+            background: rgba(201, 149, 47, 0.05);
+            color: var(--gold-deep);
+        }
+
+        /* Scroll Animation Setup */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .8s cubic-bezier(0.16, 1, 0.3, 1), transform .8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ============================================
+   HEADER & NAVIGATION (Sticky Glassmorphism)
+   ============================================ */
+        header.nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 17, 26, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-on-dark);
+            transition: background 0.3s ease;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: var(--space-3);
+            padding-bottom: var(--space-3);
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: var(--space-5);
+        }
+
+        .nav-links a {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-on-dark-soft);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold-bright);
+            transition: width 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-on-dark);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        @media (min-width:860px) {
+            .nav-links {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: inline-flex;
+            }
+        }
+
+        .nav-toggle {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-on-dark);
+            color: var(--text-on-dark);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        @media (min-width:860px) {
+            .nav-toggle {
+                display: none;
+            }
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: var(--ink);
+            border-bottom: 1px solid var(--border-on-dark);
+        }
+
+        .mobile-menu.is-open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            padding: 16px var(--space-4);
+            border-top: 1px solid var(--border-on-dark);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            color: var(--text-on-dark-soft);
+        }
+
+        /* ============================================
+   HERO HERO SYSTEM
+   ============================================ */
+        .hero {
+            padding-top: var(--space-7);
+            padding-bottom: var(--space-7);
+            background: radial-gradient(circle at 80% 20%, var(--paper) 0%, var(--ink-deep) 70%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-6);
+            align-items: center;
+        }
+
+        @media (min-width:920px) {
+            .hero-grid {
+                grid-template-columns: 1.1fr 0.9fr;
+                gap: var(--space-6);
+            }
+        }
+
+        .hero h2 {
+            font-size: clamp(2.2rem, 1.2rem + 3.5vw, 3.8rem);
+            line-height: 1.1;
+            color: var(--text-on-dark);
+            margin-bottom: var(--space-4);
+            font-weight: 500;
+        }
+
+        .hero h2 em {
+            font-style: italic;
+            color: var(--gold-bright);
+            font-family: var(--font-display);
+            font-weight: 400;
+        }
+
+        .hero-sub {
+            font-size: 1.12rem;
+            color: var(--text-on-dark-soft);
+            max-width: 550px;
+            margin-bottom: var(--space-5);
+            line-height: 1.65;
+        }
+
+        .hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-3);
+            margin-bottom: var(--space-6);
+        }
+
+        .tech-strip {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-on-dark-soft);
+            border-top: 1px solid var(--border-on-dark);
+            padding-top: var(--space-4);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+        }
+
+        .tech-strip span {
+            color: var(--gold-bright);
+            background: rgba(224, 176, 85, 0.06);
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(224, 176, 85, 0.12);
+        }
+
+        /* Blueprint Interactive SVG Map */
+        .hero-visual-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(18, 30, 44, 0.3);
+            border: 1px solid var(--border-on-dark);
+            border-radius: var(--radius-premium);
+            padding: var(--space-4);
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-visual {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .hero-visual-caption {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--slate);
+            margin-top: var(--space-3);
+        }
+
+        /* ============================================
+   ABOUT SECTION (Dual Tone Modern Break)
+   ============================================ */
+        .about {
+            background: var(--paper-white);
+            color: var(--text-on-light);
+            border-radius: 32px 32px 0 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-5);
+        }
+
+        @media (min-width:780px) {
+            .about-grid {
+                grid-template-columns: 180px 1fr;
+                align-items: start;
+                gap: var(--space-6);
+            }
+        }
+
+        .monogram {
+            margin-top: 50px;
+            width: 130px;
+            height: 130px;
+            border: 1px solid var(--gold);
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--gold-deep);
+            background: rgba(201, 149, 47, 0.05);
+            transform: rotate(-5deg);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(14, 27, 43, 0.05);
+        }
+
+        .monogram:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .about p {
+            color: #334155;
+            font-size: 1.08rem;
+            max-width: 680px;
+            margin-bottom: var(--space-4);
+            line-height: 1.7;
+        }
+
+        .about h2 {
+            color: var(--text-on-light);
+            font-weight: 700;
+        }
+
+        /* ============================================
+   SERVICES (The Micro-Ledger Layout)
+   ============================================ */
+        .section-tint {
+            background: #F8FAFC;
+            color: var(--text-on-light);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .section-tint h2 {
+            color: var(--text-on-light);
+        }
+
+        .ledger {
+            border-top: 1px solid rgba(14, 27, 43, 0.08);
+        }
+
+        .ledger-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-2);
+            padding-top: var(--space-5);
+            padding-bottom: var(--space-5);
+            border-bottom: 1px solid rgba(14, 27, 43, 0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .ledger-row:hover {
+            transform: translateX(8px);
+        }
+
+        @media (min-width:780px) {
+            .ledger-row {
+                grid-template-columns: 160px 1fr;
+                gap: var(--space-4);
+            }
+        }
+
+        .ledger-code {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--gold-deep);
+            background: rgba(201, 149, 47, 0.08);
+            padding: 4px 10px;
+            border-radius: 6px;
+            align-self: start;
+            justify-self: start;
+        }
+
+        .ledger-row h3 {
+            font-size: 1.35rem;
+            margin-bottom: var(--space-2);
+            color: var(--text-on-light);
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        .ledger-row p {
+            color: #475569;
+            max-width: 620px;
+            font-size: 1rem;
+        }
+
+        /* ============================================
+   PROCESS SECTION (Futuristic Timelines)
+   ============================================ */
+        .section-dark {
+            background: var(--ink);
+            color: var(--text-on-dark);
+            padding-top: var(--space-7);
+            padding-bottom: var(--space-7);
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-4);
+        }
+
+        @media (min-width:700px) {
+            .timeline {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-5);
+            }
+        }
+
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-on-dark);
+            padding: var(--space-4);
+            border-radius: var(--radius-premium);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--gold-bright);
+            transform: translateY(-3px);
+        }
+
+        .timeline-num {
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gold-bright);
+            display: block;
+            margin-bottom: var(--space-2);
+        }
+
+        .timeline-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-2);
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        .timeline-item p {
+            color: var(--text-on-dark-soft);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+   WORK (Case File Glassmorphic Cards)
+   ============================================ */
+        .case-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-4);
+            margin-bottom: 10px;
+        }
+
+        @media (min-width:780px) {
+            .case-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-5);
+            }
+        }
+
+        .case-card {
+            background: var(--ink);
+            border: 1px solid var(--border-on-dark);
+            padding: var(--space-5);
+            border-radius: var(--radius-premium);
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+
+        .case-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .case-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(224, 176, 85, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .case-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .case-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: var(--space-4);
+            padding-bottom: var(--space-2);
+            border-bottom: 1px solid var(--border-on-dark);
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        .case-field {
+            margin-bottom: var(--space-3);
+        }
+
+        .case-field:last-child {
+            margin-bottom: 0;
+        }
+
+        .case-field-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .case-field p {
+            color: var(--text-on-dark-soft);
+            font-size: 0.95rem;
+        }
+
+        /* ============================================
+   CONTACT & FOOTER
+   ============================================ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-5);
+        }
+
+        @media (min-width:860px) {
+            .contact-grid {
+                grid-template-columns: 1.1fr 0.9fr;
+                align-items: center;
+            }
+        }
+
+        .contact h2 {
+            font-size: clamp(2rem, 1.2rem + 2.5vw, 3rem);
+            margin-bottom: var(--space-3);
+        }
+
+        .contact-sub {
+            color: var(--text-on-dark-soft);
+            max-width: 480px;
+            margin-bottom: var(--space-4);
+            font-size: 1.05rem;
+        }
+
+        .contact-list {
+            border-top: 1px solid var(--border-on-dark);
+        }
+
+        .contact-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--space-3);
+            padding: var(--space-3) 0;
+            border-bottom: 1px solid var(--border-on-dark);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+        }
+
+        .contact-list .label {
+            color: var(--slate);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .contact-list a {
+            color: var(--text-on-dark);
+            transition: color 0.2s ease;
+        }
+
+        .contact-list a:hover {
+            color: var(--gold-bright);
+        }
+
+        .contact-cta {
+            margin-top: var(--space-4);
+        }
+
+        footer {
+            background: var(--ink-deep);
+            color: var(--slate);
+            padding-top: var(--space-4);
+            padding-bottom: var(--space-4);
+            border-top: 1px solid var(--border-on-dark);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+        }
+
+        @media (min-width:700px) {
+            .footer-inner {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .footer-inner a {
+            color: var(--slate);
+            transition: color 0.2s ease;
+        }
+
+        .footer-inner a:hover {
+            color: var(--gold-bright);
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- Sticky Navigation Structure -->
+    <header class="nav">
+        <div class="container nav-inner">
+            <!-- Advanced Origami Dynamic Brand Block -->
+            <div class="brand-container" style="display: flex; flex-direction: column; gap: 2px;">
+                <a href="#top" class="brand" style="display: flex; align-items: center; gap: 12px;"
+                    aria-label="MW Digital Home">
+                    <svg width="38" height="32" viewBox="0 0 54 44" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        style="flex-shrink: 0;">
+                        <defs>
+                            <linearGradient id="o-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#E0B055" />
+                                <stop offset="100%" stop-color="#8C5F18" />
+                            </linearGradient>
+                            <linearGradient id="o-slate" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#243447" />
+                                <stop offset="100%" stop-color="#54616F" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M4 36 V8 L18 28 L25 18" stroke="url(#o-gold)" stroke-width="4.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M18 28 L28 12 L38 28" stroke="url(#o-slate)" stroke-width="5.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M28 12 L35 36 L48 8" stroke="url(#o-gold)" stroke-width="4.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span
+                        style="font-family: var(--font-body); font-weight: 700; font-size: 1.3rem; color: var(--text-on-dark); letter-spacing: 0.02em;">MW
+                        <span
+                            style="font-family: var(--font-display); font-weight: 300; color: var(--text-on-dark-soft); padding-left: 2px;">DIGITAL</span></span>
+                </a>
+                <span class="brand-tagline"
+                    style="font-family: var(--font-mono); font-size: 0.62rem; color: var(--gold-bright); letter-spacing: 0.08em; text-transform: uppercase; padding-left: 50px; display: block; margin-top: -4px; opacity: 0.85;">High-Performance
+                    Web Solutions</span>
+            </div>
+
+            <nav class="nav-links" aria-label="Primary">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#process">Process</a>
+                <a href="#work">Work</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="#contact" class="btn btn-outline nav-cta">Let's Talk</a>
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu">MENU</button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- ============ HERO SECTION ============ -->
+        <section class="hero" id="top">
+            <div class="container hero-grid">
+                <div class="reveal">
+                    <p class="eyebrow">Full&#8209;Stack Engineer (PHP • Python • WordPress)</p>
+                    <h2>I build custom websites that help your business <em>grow online.</em></h2>
+                    <p class="hero-sub">
+                        Need a powerful web application, an online store, or a simple business website? I create fast,
+                        secure, and user-friendly websites tailored exactly to your needs.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="#work" class="btn btn-primary">See My Work</a>
+                        <a href="#contact" class="btn btn-outline">Get a Free Quote</a>
+                    </div>
+                    <div class="tech-strip">
+                        <span>PHP</span> <span>Python</span> <span>WordPress</span> <span>WooCommerce</span>
+                        <span>MySQL</span> <span>REST APIs</span> <span>Custom Websites</span> <span>Web
+                            Automation</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual-wrap reveal">
+                    <svg class="hero-visual" viewBox="0 0 480 560" xmlns="http://www.w3.org/2000/svg" role="img">
+                        <g stroke="var(--slate-soft)" stroke-width="1" opacity="0.4">
+                            <path d="M20 22 L34 22 M27 15 L27 29" />
+                            <path d="M460 22 L446 22 M453 15 L453 29" />
+                            <path d="M20 538 L34 538 M27 531 L27 545" />
+                            <path d="M460 538 L446 538 M453 531 L453 545" />
+                        </g>
+                        <line x1="240" y1="110" x2="240" y2="170" stroke="var(--gold-bright)" stroke-width="1.5"
+                            stroke-dasharray="4 4" />
+                        <line x1="240" y1="250" x2="240" y2="310" stroke="var(--gold-bright)" stroke-width="1.5"
+                            stroke-dasharray="4 4" />
+                        <line x1="240" y1="390" x2="240" y2="450" stroke="var(--gold-bright)" stroke-width="1.5"
+                            stroke-dasharray="4 4" />
+
+                        <!-- Blocks Structure -->
+                        <rect x="40" y="30" width="400" height="80" rx="6" fill="rgba(255,255,255,0.01)"
+                            stroke="var(--gold)" stroke-width="1.5" />
+                        <text x="64" y="75" fill="var(--text-on-dark)" font-family="var(--font-mono)" font-size="14"
+                            letter-spacing="1">01 / BEAUTIFUL FRONT-END & UI</text>
+
+                        <rect x="40" y="170" width="400" height="80" rx="6" fill="rgba(255,255,255,0.01)"
+                            stroke="var(--gold)" stroke-width="1.5" />
+                        <text x="64" y="215" fill="var(--text-on-dark)" font-family="var(--font-mono)" font-size="14"
+                            letter-spacing="1">02 / POWERFUL BACK-END (PHP)</text>
+
+                        <rect x="40" y="310" width="400" height="80" rx="6" fill="rgba(255,255,255,0.01)"
+                            stroke="var(--gold)" stroke-width="1.5" />
+                        <text x="64" y="355" fill="var(--text-on-dark)" font-family="var(--font-mono)" font-size="14"
+                            letter-spacing="1">03 / EASY WORDPRESS MANAGEMENT</text>
+
+                        <rect x="40" y="450" width="400" height="80" rx="6" fill="rgba(255,255,255,0.01)"
+                            stroke="var(--gold)" stroke-width="1.5" />
+                        <text x="64" y="495" fill="var(--text-on-dark)" font-family="var(--font-mono)" font-size="14"
+                            letter-spacing="1">04 / SMART AI & AUTOMATION (PYTHON)</text>
+
+                        <circle r="5" fill="var(--gold-bright)">
+                            <animateMotion dur="4s" repeatCount="indefinite" path="M240,40 L240,520" />
+                        </circle>
+                    </svg>
+                    <p class="hero-visual-caption">FIG. 01 — Modern Web Development Core Workflows</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ABOUT SECTION ============ -->
+        <section class="about pad on-light" id="about">
+            <div class="container about-grid">
+                <div class="monogram" aria-hidden="true">W</div>
+                <div class="reveal">
+                    <p class="eyebrow">About Me</p>
+                    <h2>Making web development simple and stress-free for you</h2>
+                    <p>Hi, I’m Mohamed Wasim. I am a professional web developer who loves building websites that not
+                        only look great but also work perfectly. I specialize in WordPress, PHP, and Python.</p>
+                    <p>Whether you are a business owner looking for a strong online presence or need a custom web tool
+                        to automate your tasks, I make the process simple. No confusing tech jargon—just a high-quality
+                        website delivered on time.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SERVICES SECTION ============ -->
+        <section class="section-tint pad on-light" id="services">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">What I Do</p>
+                    <h2>Services I Offer</h2>
+                </div>
+                <div class="ledger">
+                    <div class="ledger-row reveal">
+                        <span class="ledger-code">SRV&#8209;01</span>
+                        <div>
+                            <h3>WordPress & E-Commerce Websites</h3>
+                            <p>Beautiful, responsive, and easy-to-edit WordPress sites. Perfect for businesses, blogs,
+                                and online stores (WooCommerce) that want to sell products online seamlessly.</p>
+                        </div>
+                    </div>
+                    <div class="ledger-row reveal">
+                        <span class="ledger-code">SRV&#8209;02</span>
+                        <div>
+                            <h3>Custom Web Development (PHP)</h3>
+                            <p>Need something unique? I build custom web applications and dynamic features from scratch
+                                using PHP, ensuring your site does exactly what your business requires.</p>
+                        </div>
+                    </div>
+                    <div class="ledger-row reveal">
+                        <span class="ledger-code">SRV&#8209;03</span>
+                        <div>
+                            <h3>Python Automation & Scripts</h3>
+                            <p>Smart Python scripts to automate your boring tasks, connect different software together
+                                via APIs, or handle background data processing efficiently.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PROCESS SECTION ============ -->
+        <section class="section-dark pad" id="process">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">How It Works</p>
+                    <h2>My 4-Step Process</h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item reveal">
+                        <span class="timeline-num">01 /</span>
+                        <h3>Discovery & Planning</h3>
+                        <p>We talk about your business goals, your brand, and what you want your website to achieve. We
+                            create a clear plan before writing any code.</p>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <span class="timeline-num">02 /</span>
+                        <h3>Design & Layout</h3>
+                        <p>I design a clean, modern structure focused on user experience, ensuring your visitors have a
+                            smooth journey across all devices.</p>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <span class="timeline-num">03 /</span>
+                        <h3>Clean Development</h3>
+                        <p>I build your website using WordPress, PHP, or Python with optimized, clean code so that your
+                            site loads lightning fast and stays secure.</p>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <span class="timeline-num">04 /</span>
+                        <h3>Testing & Launch</h3>
+                        <p>I thoroughly test everything on a private link. Once you approve it, we launch it to the
+                            world, and I'll show you how easily you can manage it.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ WORK SECTION ============ -->
+        <section class="pad" style="background: var(--ink-deep);" id="work">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">My Portfolio</p>
+                    <h2>Featured Projects</h2>
+                </div>
+                <div class="case-grid">
+                    <!-- Project 1: High-Conversion E-Commerce -->
+                    <article class="case-card reveal">
+                        <h3>E-Commerce Performance Architecture</h3>
+                        <div class="case-field">
+                            <span class="case-field-label">Platform & Tech</span>
+                            <p>WordPress / WooCommerce & Custom PHP</p>
+                        </div>
+                        <div class="case-field">
+                            <span class="case-field-label">The Challenge & Solution</span>
+                            <p>The client's online store had a slow checkout process, losing potential sales. I
+                                restructured the custom product sections, optimized the database queries, and integrated
+                                a fast automated payment gateway loop.</p>
+                        </div>
+                        <div class="case-field">
+                            <span class="case-field-label">Business Impact</span>
+                            <p>Page loading speeds improved by 40%, resulting in a smooth, frictionless shopping
+                                experience and an immediate boost in successful orders.</p>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Smart Business Automation -->
+                    <article class="case-card reveal">
+                        <h3>Automated Lead Management System</h3>
+                        <div class="case-field">
+                            <span class="case-field-label">Platform & Tech</span>
+                            <p>Custom PHP Framework & Python Scripts</p>
+                        </div>
+                        <div class="case-field">
+                            <span class="case-field-label">The Challenge & Solution</span>
+                            <p>A growing company was losing customer inquiries due to manual tracking errors. I built a
+                                secure contact gateway that captures user details instantly into a relational database
+                                and engineered a background Python script to trigger automatic, real-time email
+                                notifications.</p>
+                        </div>
+                        <div class="case-field">
+                            <span class="case-field-label">Business Impact</span>
+                            <p>Eliminated 100% of missed customer inquiries, converting manual administrative work into
+                                a fully automated digital operation.</p>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: AI-Powered Smart System -->
+                    <article class="case-card reveal">
+                        <h3>AI-Powered Content & Lead Automation</h3>
+                        <div class="case-field">
+                            <span class="case-field-label">Platform & Tech</span>
+                            <p>Python (AI Integration) & WordPress Custom API</p>
+                        </div>
+                        <div class="case-field">
+                            <span class="case-field-label">The Challenge & Solution</span>
+                            <p>The client needed a smart way to instantly reply to customer inquiries and auto-generate
+                                draft blog updates based on daily trends. I built a Python backend that connects
+                                OpenAI's advanced language models directly into their WordPress dashboard via a custom
+                                API gateway.</p>
+                        </div>
+                        <div class="case-field">
+                            <span class="case-field-label">Business Impact</span>
+                            <p>Reduced customer response time from hours to just seconds, and automated 80% of the
+                                initial content generation workflow, saving hours of manual work every week.</p>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Ultimate AI SaaS Dashboard -->
+                    <article class="case-card reveal">
+                        <h3>AI-Driven Competitor Intelligence Platform</h3>
+                        <div class="case-field">
+                            <span class="case-field-label">Platform & Tech</span>
+                            <p>Python Automation, Advanced OpenAI API & PHP Analytics Dashboard</p>
+                        </div>
+                        <div class="case-field">
+                            <span class="case-field-label">The Challenge & Solution</span>
+                            <p>A B2B client wanted to track market price changes and trending customer keywords across
+                                multiple competitor sites daily. I engineered a robust Python script that safely
+                                extracts legally available public web data, filters it using AI to spot high-value
+                                business insights, and displays everything on a beautiful, secure custom PHP analytics
+                                dashboard.</p>
+                        </div>
+                        <div class="case-field">
+                            <span class="case-field-label">Business Impact</span>
+                            <p>Gave the client real-time market data instantly, allowing them to adjust their pricing
+                                dynamically and capture 25% more sales leads within the first month of launch.</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT SECTION ============ -->
+        <section class="section-dark pad contact" id="contact">
+            <div class="container contact-grid">
+                <div class="reveal">
+                    <p class="eyebrow">FIG. 06 — Let's Work Together</p>
+                    <h2>Have a project in mind? Let's talk.</h2>
+                    <p class="contact-sub">Whether you want to build a new website from scratch, add smart AI tools, or automate your business workflow, I am here to help you build it perfectly.
+                    </p>
+                </div>
+                <div class="reveal">
+                    <ul class="contact-list">
+                        <li><span class="label">Secure Mail</span><a
+                                href="mailto:mohamedwasim9698@gmail.com">mohamedwasim9698@gmail.com</a></li>
+                        <li><span class="label">Comms Line</span><span class="value" style="color:#FFF;">+91
+                                8148042091</span></li>
+                        <li><span class="label">Source Versioning</span><a href="#">github.com/wasim-dev</a></li>
+                        <li><span class="label">Professional Network</span><a href="#">linkedin.com/in/wasim</a></li>
+                    </ul>
+                    <div class="contact-cta">
+                        <a href="mailto:mohamedwasim9698@gmail.com" class="btn btn-primary">Start Your Project</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <span>&copy; 2026 Wasim. Engineered via clean code logic & robust runtime design.</span>
+            <span><a href="#top">Return Upstairs ↑</a></span>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            // Mobile navigation handler
+            var toggle = document.getElementById('navToggle');
+            var menu = document.getElementById('mobileMenu');
+            if (toggle && menu) {
+                toggle.addEventListener('click', function () {
+                    var isOpen = menu.classList.toggle('is-open');
+                    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+            }
+
+            // High efficiency Intersection Observer logic
+            var revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                revealEls.forEach(function (el) { observer.observe(el); });
+            } else {
+                revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+            }
+        })();
+    </script>
+
+</body>
+
+</html>

@@ -5,13 +5,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mohamed Wasim — Web Developer & Programmer</title>
-    <meta name="description"
-        content="Full-stack PHP development, e-commerce systems, and database & legacy migration — for businesses that need their backend to just work.">
+    <meta name="description" content="Full-stack PHP development, e-commerce systems, and database & legacy migration — for businesses that need their backend to just work.">
+
+    <!-- ✦ Open Graph / Social Sharing ✦ -->
+    <meta property="og:type"        content="website">
+    <meta property="og:url"         content="https://mohamedwasim.dev/">
+    <meta property="og:title"       content="Mohamed Wasim — Full-Stack Web Developer">
+    <meta property="og:description" content="PHP · Python · WordPress — I build fast, secure, custom websites that help your business grow online.">
+    <meta property="og:image"       content="https://mohamedwasim.dev/og-preview.jpg">
+    <meta name="twitter:card"       content="summary_large_image">
+    <meta name="twitter:title"      content="Mohamed Wasim — Full-Stack Web Developer">
+    <meta name="twitter:description" content="PHP · Python · WordPress — Custom web solutions built to perform.">
+    <meta name="twitter:image"      content="https://mohamedwasim.dev/og-preview.jpg">
+    <meta name="theme-color"        content="#0A111A">
+
+    <!-- ✦ Structured Data (Google Rich Results) ✦ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mohamed Wasim",
+      "jobTitle": "Full-Stack Web Developer",
+      "url": "https://mohamedwasim.dev",
+      "email": "mohamedwasim9698@gmail.com",
+      "telephone": "+91-8148042091",
+      "knowsAbout": ["PHP", "Python", "WordPress", "WooCommerce", "MySQL", "REST APIs"],
+      "sameAs": ["https://github.com/Wasim4k"]
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         /* ============================================
    TOKENS & CORE DESIGN SYSTEM
@@ -133,6 +159,7 @@
             gap: 12px;
             margin-bottom: var(--space-3);
             padding-top: 10px;
+            padding-bottom: 10px;
         }
 
         .eyebrow::before {
@@ -281,6 +308,10 @@
 
         .nav-links a:hover::after {
             width: 100%;
+        }
+
+        .nav-cta {
+            display: none;
         }
 
         @media (min-width:860px) {
@@ -787,10 +818,804 @@
         .footer-inner a:hover {
             color: var(--gold-bright);
         }
+
+        /* ============================================
+           GLOBAL TEXT BRIGHTNESS FIX (all screens)
+           ============================================ */
+
+        /* Hero — sub text brighter */
+        .hero-sub {
+            color: #C8D6E5 !important;
+        }
+
+        /* Tech strip labels brighter */
+        .tech-strip {
+            color: #C8D6E5 !important;
+        }
+
+        /* Timeline body text */
+        .timeline-item p {
+            color: #C8D6E5 !important;
+        }
+
+        /* Case card body text */
+        .case-field p {
+            color: #C8D6E5 !important;
+        }
+
+        /* Contact sub text */
+        .contact-sub {
+            color: #C8D6E5 !important;
+        }
+
+        /* Nav links */
+        .nav-links a {
+            color: #C8D6E5 !important;
+        }
+
+        /* Eyebrow on dark sections */
+        .section-dark .eyebrow,
+        .hero .eyebrow {
+            color: var(--gold-bright) !important;
+        }
+
+        /* ============================================
+           MOBILE TEXT COLOR FIX (extra override)
+           ============================================ */
+        @media (max-width: 859px) {
+            /* Hero */
+            .hero h2 { color: #F3F1EA !important; }
+            .hero-sub { color: #D4E0EC !important; }
+
+            /* Process section */
+            .section-dark h2,
+            .timeline-item h3 { color: #F3F1EA !important; }
+            .timeline-item p   { color: #C8D6E5 !important; }
+
+            /* Work section */
+            .case-card h3      { color: #F3F1EA !important; }
+            .case-field p      { color: #C8D6E5 !important; }
+
+            /* Contact section */
+            .contact h2        { color: #F3F1EA !important; }
+            .contact-sub       { color: #C8D6E5 !important; }
+            .contact-list a,
+            .contact-list .value { color: #F3F1EA !important; }
+            .contact-list .label { color: #A2B1C2 !important; }
+
+            /* Footer */
+            footer             { color: #A2B1C2 !important; }
+        }
+
+        /* ============================================
+           MOBILE CTA LINK IN MENU
+           ============================================ */
+        .mobile-cta-link {
+            color: var(--gold-bright) !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.1em;
+        }
+
+        /* ============================================
+           SCROLL PROGRESS BAR
+           ============================================ */
+        #scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2px; width: 0%;
+            background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--gold-deep));
+            background-size: 200% 100%;
+            animation: progress-shine 2s linear infinite;
+            z-index: 9999;
+            box-shadow: 0 0 10px rgba(224,176,85,0.6), 0 0 20px rgba(224,176,85,0.2);
+        }
+        @keyframes progress-shine {
+            0%   { background-position: 0% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* ============================================
+           HERO SECTION — FULL SCENE
+           ============================================ */
+        .hero { position: relative; overflow: hidden; }
+        .hero .container { position: relative; z-index: 1; }
+
+        /* Animated mesh gradient background */
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 80% 20%, rgba(201,149,47,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(18,30,44,0.6) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ============================================
+           GOLD PARTICLE CANVAS
+           ============================================ */
+        #particle-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ============================================
+           CURSOR MAGNETIC GLOW
+           ============================================ */
+        .cursor-glow {
+            position: fixed;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(224,176,85,0.05) 0%, rgba(201,149,47,0.02) 40%, transparent 70%);
+            pointer-events: none;
+            z-index: 9997;
+            transform: translate(-50%,-50%);
+            will-change: left, top;
+            transition: opacity 0.3s ease;
+        }
+        @media (max-width:860px) { .cursor-glow { display: none; } }
+
+        /* ============================================
+           3D SCENE WRAPPER — perspective set HERE
+           not on individual cards
+           ============================================ */
+        .tilt-scene {
+            perspective: 900px;
+            perspective-origin: 50% 50%;
+        }
+
+        /* Hero visual wrap tilt */
+        .hero-visual-wrap {
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.15s cubic-bezier(0.16,1,0.3,1);
+            cursor: crosshair;
+        }
+
+        /* Case cards — perspective on wrapper grid */
+        .case-grid { perspective: 1200px; }
+        .case-card {
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.4s cubic-bezier(0.16,1,0.3,1),
+                        box-shadow 0.4s ease,
+                        border-color 0.3s ease;
+        }
+        .case-card:hover {
+            border-color: rgba(224,176,85,0.35);
+            box-shadow: 0 32px 64px rgba(0,0,0,0.55),
+                        0 0 0 1px rgba(224,176,85,0.08),
+                        inset 0 1px 0 rgba(255,255,255,0.04);
+        }
+
+        /* Timeline — perspective on grid wrapper */
+        .timeline { perspective: 1000px; }
+        .timeline-item {
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.4s cubic-bezier(0.16,1,0.3,1),
+                        border-color 0.3s ease,
+                        background 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+        .timeline-item:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: var(--gold-bright);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4),
+                        inset 0 1px 0 rgba(224,176,85,0.15);
+        }
+
+        /* Monogram 3D flip */
+        .monogram {
+            perspective: 600px;
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.16,1,0.3,1),
+                        box-shadow 0.5s ease;
+        }
+        .monogram:hover {
+            transform: rotate(0deg) scale(1.06) rotateY(22deg) rotateX(-8deg) !important;
+            box-shadow: -14px 14px 44px rgba(201,149,47,0.22) !important;
+        }
+
+        /* ============================================
+           BUTTON EFFECTS
+           ============================================ */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+        }
+        /* Animated light sweep */
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+            transform: skewX(-20deg);
+            transition: none;
+            pointer-events: none;
+        }
+        .btn-primary:hover::before {
+            animation: btn-sweep 0.5s ease forwards;
+        }
+        @keyframes btn-sweep {
+            0%   { left: -100%; }
+            100% { left: 150%; }
+        }
+
+        /* Outline btn animated border */
+        .btn-outline {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-outline::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--gold-bright), transparent, var(--gold-bright));
+            background-size: 200% 100%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            animation: border-run 2s linear infinite paused;
+            pointer-events: none;
+            z-index: 0;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            padding: 1px;
+        }
+        .btn-outline:hover::after {
+            opacity: 1;
+            animation-play-state: running;
+        }
+        @keyframes border-run {
+            0%   { background-position: 0% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* ============================================
+           TIMELINE NUMBER GLOW
+           ============================================ */
+        .timeline-num {
+            display: inline-block;
+            transition: transform 0.3s ease, text-shadow 0.3s ease, letter-spacing 0.3s ease;
+        }
+        .timeline-item:hover .timeline-num {
+            transform: scale(1.12) translateX(6px);
+            text-shadow: 0 0 18px rgba(224,176,85,0.6);
+            letter-spacing: 0.05em;
+        }
+
+        /* ============================================
+           CONTACT LIST ROW HOVER
+           ============================================ */
+        .contact-list li {
+            transition: transform 0.22s ease, background 0.22s ease, padding-left 0.22s ease;
+            border-radius: 6px;
+            padding-left: 8px; padding-right: 8px;
+        }
+        .contact-list li:hover {
+            transform: translateX(8px);
+            background: rgba(224,176,85,0.05);
+            padding-left: 14px;
+        }
+
+        /* ============================================
+           LEDGER ROW — MAGNETIC SLIDE
+           ============================================ */
+        .ledger-row {
+            transition: transform 0.3s cubic-bezier(0.16,1,0.3,1),
+                        background 0.3s ease,
+                        border-color 0.3s ease;
+        }
+        .ledger-row:hover {
+            transform: translateX(10px);
+            background: rgba(201,149,47,0.025);
+            border-color: rgba(201,149,47,0.15);
+        }
+
+        /* ============================================
+           CASE CARD — GOLD TOP BAR animate on hover
+           ============================================ */
+        .case-card::before {
+            background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--gold-deep));
+            background-size: 200% 100%;
+            transition: transform 0.4s ease, background-position 0.6s ease;
+        }
+        .case-card:hover::before {
+            transform: scaleX(1);
+            background-position: 100% 0;
+        }
+
+        /* ============================================
+           SECTION GOLD DIVIDER
+           ============================================ */
+        .section-dark::before {
+            content: '';
+            display: block;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(201,149,47,0.5) 30%, rgba(224,176,85,0.7) 50%, rgba(201,149,47,0.5) 70%, transparent 100%);
+        }
+
+        /* ============================================
+           FLOATING BADGE — "Available for work"
+           ============================================ */
+        .avail-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #4ade80;
+            background: rgba(74,222,128,0.06);
+            border: 1px solid rgba(74,222,128,0.18);
+            padding: 6px 14px;
+            border-radius: 100px;
+            margin-bottom: 20px;
+        }
+        .avail-badge::before {
+            content: '';
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 0 0 rgba(74,222,128,0.4);
+            animation: pulse-green 2s ease-in-out infinite;
+        }
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.4); }
+            50%       { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
+        }
+
+        /* ============================================
+           STATS ROW IN HERO
+           ============================================ */
+        .hero-stats {
+            display: flex;
+            gap: var(--space-5);
+            margin-top: var(--space-4);
+            padding-top: var(--space-4);
+            border-top: 1px solid var(--border-on-dark);
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--gold-bright);
+            line-height: 1;
+        }
+        .stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-on-dark-soft);
+        }
+
+        /* ============================================
+           CASE CARD INNER DEPTH LAYER
+           ============================================ */
+        .case-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 70px;
+            background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+            border-radius: 0 0 var(--radius-premium) var(--radius-premium);
+            pointer-events: none;
+        }
+
+        /* ============================================
+           HERO MOBILE IMPROVEMENTS
+           ============================================ */
+        @media (max-width: 919px) {
+            .hero-visual-wrap {
+                display: none;
+            }
+            .hero {
+                padding-top: 60px;
+                padding-bottom: 60px;
+            }
+            .hero h2 {
+                font-size: clamp(2rem, 7vw, 3rem);
+            }
+            .hero-ctas {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .hero-ctas .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ============================================
+           SECTION SPACING MOBILE FIX
+           ============================================ */
+        @media (max-width: 700px) {
+            .pad {
+                padding-top: 60px;
+                padding-bottom: 60px;
+            }
+            .section-dark {
+                padding-top: 60px;
+                padding-bottom: 60px;
+            }
+            .timeline {
+                gap: 16px;
+            }
+            .case-grid {
+                gap: 16px;
+            }
+        }
+
+        /* ============================================
+           ABOUT SECTION — MONOGRAM MOBILE
+           ============================================ */
+        @media (max-width: 779px) {
+            .monogram {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+                margin-top: 0;
+                margin-bottom: 16px;
+            }
+            .about-grid {
+                gap: 16px;
+            }
+        }
+
+        /* ============================================
+           CONTACT LIST MOBILE WRAP
+           ============================================ */
+        @media (max-width: 500px) {
+            .contact-list li {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+
+        /* ============================================
+           FOOTER MOBILE CENTER
+           ============================================ */
+        @media (max-width: 700px) {
+            .footer-inner {
+                text-align: center;
+                align-items: center;
+            }
+        }
+
+        /* ============================================
+           GOLD GLOW SECTION DIVIDER
+           ============================================ */
+        .section-dark::before {
+            content: '';
+            display: block;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+            opacity: 0.4;
+        }
+
+        /* ============================================
+           CASE CARD INNER DEPTH LAYER
+           ============================================ */
+        .case-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 60px;
+            background: linear-gradient(to top, rgba(0,0,0,0.18), transparent);
+            border-radius: 0 0 var(--radius-premium) var(--radius-premium);
+            pointer-events: none;
+        }
+
+        /* ============================================
+           BRAND TAGLINE — HIDE ON VERY SMALL SCREENS
+           ============================================ */
+        @media (max-width: 400px) {
+            .brand-tagline { display: none !important; }
+        }
+
+        /* ============================================
+           SKIP LINK STYLE
+           ============================================ */
+        .skip-link {
+            position: absolute;
+            top: -40px; left: 0;
+            background: var(--gold-bright);
+            color: var(--ink-deep);
+            padding: 8px 16px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            z-index: 10000;
+            transition: top 0.2s;
+        }
+        .skip-link:focus { top: 0; }
+
+        /* ============================================
+           CUSTOM CURSOR (desktop)
+           ============================================ */
+        @media (pointer:fine) {
+            * { cursor: none !important; }
+        }
+        #cur-dot, #cur-ring {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            will-change: transform;
+        }
+        #cur-dot {
+            width: 6px; height: 6px;
+            background: var(--gold-bright);
+            transform: translate(-50%,-50%);
+            transition: width .2s, height .2s, background .2s;
+        }
+        #cur-ring {
+            width: 36px; height: 36px;
+            border: 1.5px solid rgba(224,176,85,0.55);
+            transform: translate(-50%,-50%);
+            transition: width .3s cubic-bezier(.16,1,.3,1),
+                        height .3s cubic-bezier(.16,1,.3,1),
+                        border-color .3s, opacity .3s;
+        }
+        body.cursor-hover #cur-dot  { width:10px; height:10px; background:#fff; }
+        body.cursor-hover #cur-ring { width:56px; height:56px; border-color:rgba(224,176,85,0.9); }
+        @media (max-width:860px) { #cur-dot,#cur-ring { display:none; } }
+
+        /* ============================================
+           DARK / LIGHT MODE TOGGLE
+           ============================================ */
+        #theme-toggle {
+            position: fixed;
+            bottom: 28px; right: 24px;
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            background: var(--ink);
+            border: 1px solid var(--border-on-dark);
+            color: var(--gold-bright);
+            font-size: 1.1rem;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            z-index: 9990;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+        }
+        #theme-toggle:hover { transform: scale(1.12) rotate(15deg); border-color: var(--gold-bright); }
+
+        /* Light mode overrides */
+        body.light-mode {
+            --ink-deep: #F0EDE6;
+            --ink: #E8E4DC;
+            --paper: #FFFFFF;
+            --text-on-dark: #111822;
+            --text-on-dark-soft: #475569;
+            --border-on-dark: rgba(14,27,43,0.12);
+            background: #F0EDE6;
+        }
+        body.light-mode header.nav {
+            background: rgba(240,237,230,0.88);
+        }
+        body.light-mode .hero {
+            background: radial-gradient(circle at 80% 20%, #E8E4DC 0%, #F0EDE6 70%);
+        }
+        body.light-mode .section-dark {
+            background: #E2DDCE;
+        }
+        body.light-mode footer {
+            background: #E2DDCE;
+        }
+        body.light-mode #theme-toggle {
+            background: #fff;
+            border-color: rgba(14,27,43,0.15);
+        }
+
+        /* ============================================
+           THREE.JS WEBGL CANVAS (hero bg)
+           ============================================ */
+        #webgl-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.55;
+        }
+
+        /* ============================================
+           TYPED TEXT CURSOR
+           ============================================ */
+        .typed-cursor {
+            display: inline-block;
+            width: 2px;
+            background: var(--gold-bright);
+            margin-left: 3px;
+            animation: blink-cur 0.75s step-end infinite;
+            vertical-align: baseline;
+            height: 1em;
+        }
+        @keyframes blink-cur {
+            0%,100% { opacity:1; } 50% { opacity:0; }
+        }
+
+        /* ============================================
+           MAGNETIC BUTTON WRAPPER
+           ============================================ */
+        .mag-wrap {
+            display: inline-block;
+            position: relative;
+        }
+
+        /* ============================================
+           CONTACT FORM
+           ============================================ */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 28px;
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width:600px) { .form-row { grid-template-columns: 1fr; } }
+
+        .cf-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .cf-field label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+        }
+        .cf-field input,
+        .cf-field textarea,
+        .cf-field select {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-on-dark);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--text-on-dark);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            width: 100%;
+            resize: vertical;
+        }
+        .cf-field input:focus,
+        .cf-field textarea:focus,
+        .cf-field select:focus {
+            border-color: var(--gold-bright);
+            background: rgba(224,176,85,0.04);
+            box-shadow: 0 0 0 3px rgba(224,176,85,0.08);
+        }
+        .cf-field input::placeholder,
+        .cf-field textarea::placeholder {
+            color: var(--slate);
+        }
+        .cf-field select option { background: var(--ink); color: var(--text-on-dark); }
+        .cf-field textarea { min-height: 120px; }
+
+        .form-submit {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        #form-status {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+        #form-status.success { color: #4ade80; }
+        #form-status.error   { color: #f87171; }
+        #form-status.sending { color: var(--gold-bright); }
+
+        /* ============================================
+           SKILL BARS SECTION
+           ============================================ */
+        .skills-section {
+            background: var(--paper);
+            border-top: 1px solid var(--border-on-dark);
+            border-bottom: 1px solid var(--border-on-dark);
+            padding-bottom: 10px;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-4);
+        }
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .skill-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .skill-name {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-on-dark);
+        }
+        .skill-pct {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--gold-bright);
+        }
+        .skill-track {
+            height: 4px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 100px;
+            background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright));
+            transition: width 1.4s cubic-bezier(0.16,1,0.3,1);
+            box-shadow: 0 0 8px rgba(224,176,85,0.3);
+        }
+
+        /* ============================================
+           TOAST NOTIFICATION
+           ============================================ */
+        #toast {
+            position: fixed;
+            bottom: 88px; right: 24px;
+            background: var(--ink);
+            border: 1px solid rgba(74,222,128,0.3);
+            color: #4ade80;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            padding: 12px 20px;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+            pointer-events: none;
+            z-index: 9991;
+            max-width: 280px;
+        }
+        #toast.show { transform: translateY(0); opacity: 1; }
     </style>
 </head>
 
 <body>
+
+    <!-- Custom cursor (desktop) -->
+    <div id="cur-dot"></div>
+    <div id="cur-ring"></div>
+
+    <!-- Dark/Light toggle -->
+    <button id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">☀</button>
+
+    <!-- Toast notification -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <div id="scroll-progress"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
 
     <a href="#main" class="skip-link">Skip to content</a>
 
@@ -833,6 +1658,7 @@
             <nav class="nav-links" aria-label="Primary">
                 <a href="#about">About</a>
                 <a href="#services">Services</a>
+                <a href="#skills">Skills</a>
                 <a href="#process">Process</a>
                 <a href="#work">Work</a>
                 <a href="#contact">Contact</a>
@@ -846,6 +1672,7 @@
             <a href="#process">Process</a>
             <a href="#work">Work</a>
             <a href="#contact">Contact</a>
+            <a href="#contact" class="mobile-cta-link">Let's Talk →</a>
         </div>
     </header>
 
@@ -853,22 +1680,39 @@
 
         <!-- ============ HERO SECTION ============ -->
         <section class="hero" id="top">
+            <canvas id="webgl-canvas"></canvas>
+            <canvas id="particle-canvas"></canvas>
             <div class="container hero-grid">
                 <div class="reveal">
+                    <div class="avail-badge">Available for new projects</div>
                     <p class="eyebrow">Full&#8209;Stack Engineer (PHP • Python • WordPress)</p>
-                    <h2>I build custom websites that help your business <em>grow online.</em></h2>
+                    <h2>I build <span id="typed-word" style="color:var(--gold-bright);font-style:italic;">custom websites</span><span class="typed-cursor"></span> that help your business <em>grow online.</em></h2>
                     <p class="hero-sub">
                         Need a powerful web application, an online store, or a simple business website? I create fast,
                         secure, and user-friendly websites tailored exactly to your needs.
                     </p>
                     <div class="hero-ctas">
-                        <a href="#work" class="btn btn-primary">See My Work</a>
-                        <a href="#contact" class="btn btn-outline">Get a Free Quote</a>
+                        <div class="mag-wrap"><a href="#work" class="btn btn-primary">See My Work</a></div>
+                        <div class="mag-wrap"><a href="#contact" class="btn btn-outline">Get a Free Quote</a></div>
                     </div>
                     <div class="tech-strip">
                         <span>PHP</span> <span>Python</span> <span>WordPress</span> <span>WooCommerce</span>
                         <span>MySQL</span> <span>REST APIs</span> <span>Custom Websites</span> <span>Web
                             Automation</span>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="4">0</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="20">0</span>
+                            <span class="stat-label">Projects Delivered</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="100">0</span>
+                            <span class="stat-label">% Client Satisfaction</span>
+                        </div>
                     </div>
                 </div>
 
@@ -964,6 +1808,42 @@
                             <p>Smart Python scripts to automate your boring tasks, connect different software together
                                 via APIs, or handle background data processing efficiently.</p>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SKILLS SECTION ============ -->
+        <section class="skills-section pad" id="skills">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Technical Proficiency</p>
+                    <h2 style="color:var(--text-on-dark);">Skills & Expertise</h2>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-item reveal">
+                        <div class="skill-head"><span class="skill-name">PHP / Laravel</span><span class="skill-pct">92%</span></div>
+                        <div class="skill-track"><div class="skill-fill" data-width="92"></div></div>
+                    </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-head"><span class="skill-name">WordPress / WooCommerce</span><span class="skill-pct">95%</span></div>
+                        <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
+                    </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-head"><span class="skill-name">Python / Automation</span><span class="skill-pct">88%</span></div>
+                        <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+                    </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-head"><span class="skill-name">MySQL / Database</span><span class="skill-pct">90%</span></div>
+                        <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+                    </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-head"><span class="skill-name">REST APIs / Integration</span><span class="skill-pct">85%</span></div>
+                        <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+                    </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-head"><span class="skill-name">AI / OpenAI Integration</span><span class="skill-pct">80%</span></div>
+                        <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
                     </div>
                 </div>
             </div>
@@ -1107,21 +1987,59 @@
                 <div class="reveal">
                     <p class="eyebrow">FIG. 06 — Let's Work Together</p>
                     <h2>Have a project in mind? Let's talk.</h2>
-                    <p class="contact-sub">Whether you want to build a new website from scratch, add smart AI tools, or automate your business workflow, I am here to help you build it perfectly.
-                    </p>
-                </div>
-                <div class="reveal">
-                    <ul class="contact-list">
-                        <li><span class="label">Secure Mail</span><a
-                                href="mailto:mohamedwasim9698@gmail.com">mohamedwasim9698@gmail.com</a></li>
-                        <li><span class="label">Comms Line</span><span class="value" style="color:#FFF;">+91
-                                8148042091</span></li>
+                    <p class="contact-sub">Whether you want to build a new website from scratch, add smart AI tools, or automate your business workflow, I am here to help you build it perfectly.</p>
+                    <ul class="contact-list" style="margin-top:var(--space-4);">
+                        <li><span class="label">Secure Mail</span><a href="mailto:mohamedwasim9698@gmail.com">mohamedwasim9698@gmail.com</a></li>
+                        <li><span class="label">Comms Line</span><span class="value" style="color:#FFF;">+91 8148042091</span></li>
                         <li><span class="label">Source Versioning</span><a href="https://github.com/Wasim4k">github.com/wasim4k</a></li>
                         <li><span class="label">Professional Network</span><a href="#">linkedin.com/in/wasim</a></li>
                     </ul>
-                    <div class="contact-cta">
-                        <a href="mailto:mohamedwasim9698@gmail.com" class="btn btn-primary">Start Your Project</a>
-                    </div>
+                </div>
+                <div class="reveal">
+                    <!-- Working contact form via Formspree — replace YOUR_FORM_ID after signup at formspree.io -->
+                    <form id="contact-form" class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+                        <div class="form-row">
+                            <div class="cf-field">
+                                <label for="cf-name">Your Name</label>
+                                <input type="text" id="cf-name" name="name" placeholder="John Smith" required autocomplete="name">
+                            </div>
+                            <div class="cf-field">
+                                <label for="cf-email">Email Address</label>
+                                <input type="email" id="cf-email" name="email" placeholder="john@company.com" required autocomplete="email">
+                            </div>
+                        </div>
+                        <div class="cf-field">
+                            <label for="cf-service">I Need Help With</label>
+                            <select id="cf-service" name="service">
+                                <option value="">Select a service...</option>
+                                <option value="wordpress">WordPress / E-Commerce</option>
+                                <option value="php">Custom PHP Development</option>
+                                <option value="python">Python Automation</option>
+                                <option value="ai">AI Integration</option>
+                                <option value="other">Something Else</option>
+                            </select>
+                        </div>
+                        <div class="cf-field">
+                            <label for="cf-budget">Budget Range</label>
+                            <select id="cf-budget" name="budget">
+                                <option value="">Select budget...</option>
+                                <option value="small">₹10k – ₹30k</option>
+                                <option value="medium">₹30k – ₹80k</option>
+                                <option value="large">₹80k – ₹2L</option>
+                                <option value="enterprise">₹2L+</option>
+                            </select>
+                        </div>
+                        <div class="cf-field">
+                            <label for="cf-msg">Tell Me About Your Project</label>
+                            <textarea id="cf-msg" name="message" placeholder="Describe what you need — goals, timeline, any specific features..."></textarea>
+                        </div>
+                        <div class="form-submit">
+                            <div class="mag-wrap">
+                                <button type="submit" class="btn btn-primary" id="form-btn">Send Message →</button>
+                            </div>
+                            <span id="form-status"></span>
+                        </div>
+                    </form>
                 </div>
             </div>
         </section>
@@ -1136,33 +2054,383 @@
     </footer>
 
     <script>
-        (function () {
-            // Mobile navigation handler
-            var toggle = document.getElementById('navToggle');
-            var menu = document.getElementById('mobileMenu');
-            if (toggle && menu) {
-                toggle.addEventListener('click', function () {
-                    var isOpen = menu.classList.toggle('is-open');
-                    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    (function () {
+        'use strict';
+
+        /* ====================================================
+           MOBILE NAVIGATION
+           ==================================================== */
+        var toggle = document.getElementById('navToggle');
+        var menu   = document.getElementById('mobileMenu');
+        if (toggle && menu) {
+            toggle.addEventListener('click', function () {
+                var open = menu.classList.toggle('is-open');
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            menu.querySelectorAll('a').forEach(function (l) {
+                l.addEventListener('click', function () {
+                    menu.classList.remove('is-open');
+                    toggle.setAttribute('aria-expanded', 'false');
                 });
+            });
+        }
+
+        /* ====================================================
+           SCROLL REVEAL
+           ==================================================== */
+        var revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            var revObs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('is-visible'); revObs.unobserve(e.target); }
+                });
+            }, { threshold: 0.1 });
+            revealEls.forEach(function (el) { revObs.observe(el); });
+        } else {
+            revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        }
+
+        /* ====================================================
+           SCROLL PROGRESS BAR
+           ==================================================== */
+        var bar = document.getElementById('scroll-progress');
+        if (bar) {
+            window.addEventListener('scroll', function () {
+                var s = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (s > 0 ? (window.scrollY / s) * 100 : 0) + '%';
+            }, { passive: true });
+        }
+
+        /* ====================================================
+           CUSTOM CURSOR (desktop only)
+           ==================================================== */
+        var dot  = document.getElementById('cur-dot');
+        var ring = document.getElementById('cur-ring');
+        var isFine = window.matchMedia('(pointer:fine)').matches;
+        if (dot && ring && isFine) {
+            var mx = -200, my = -200, rx = -200, ry = -200;
+            document.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+            (function loop() {
+                dot.style.left  = mx + 'px'; dot.style.top  = my + 'px';
+                rx += (mx - rx) * 0.12;      ry += (my - ry) * 0.12;
+                ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+                requestAnimationFrame(loop);
+            })();
+            // Hover effect on interactive elements
+            document.querySelectorAll('a,button,.btn,.case-card,.timeline-item,.ledger-row').forEach(function (el) {
+                el.addEventListener('mouseenter', function () { document.body.classList.add('cursor-hover'); });
+                el.addEventListener('mouseleave', function () { document.body.classList.remove('cursor-hover'); });
+            });
+        }
+
+        /* ====================================================
+           SMOOTH CURSOR GLOW (lerp)
+           ==================================================== */
+        var glow = document.getElementById('cursorGlow');
+        var gcx = 0, gcy = 0, gtx = 0, gty = 0;
+        if (glow && isFine) {
+            document.addEventListener('mousemove', function (e) { gtx = e.clientX; gty = e.clientY; }, { passive: true });
+            (function glowLoop() {
+                gcx += (gtx - gcx) * 0.07; gcy += (gty - gcy) * 0.07;
+                glow.style.left = gcx + 'px'; glow.style.top = gcy + 'px';
+                requestAnimationFrame(glowLoop);
+            })();
+        }
+
+        /* ====================================================
+           DARK / LIGHT THEME TOGGLE
+           ==================================================== */
+        var themeBtn = document.getElementById('theme-toggle');
+        var isLight  = false;
+        if (themeBtn) {
+            themeBtn.addEventListener('click', function () {
+                isLight = !isLight;
+                document.body.classList.toggle('light-mode', isLight);
+                themeBtn.textContent = isLight ? '🌙' : '☀';
+                showToast(isLight ? 'Light mode on ☀' : 'Dark mode on 🌙');
+            });
+        }
+
+        /* ====================================================
+           TOAST NOTIFICATION
+           ==================================================== */
+        var toastEl = document.getElementById('toast');
+        var toastTimer;
+        function showToast(msg) {
+            if (!toastEl) return;
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+        }
+
+        /* ====================================================
+           TYPED TEXT CYCLING
+           ==================================================== */
+        var typedEl = document.getElementById('typed-word');
+        if (typedEl) {
+            var words   = ['custom websites','PHP solutions','WordPress stores','Python automations','AI-powered tools','web applications'];
+            var wIdx    = 0, cIdx = 0, deleting = false;
+            function typeStep() {
+                var word = words[wIdx];
+                if (!deleting) {
+                    cIdx++;
+                    typedEl.textContent = word.slice(0, cIdx);
+                    if (cIdx === word.length) { deleting = true; setTimeout(typeStep, 1800); return; }
+                    setTimeout(typeStep, 85);
+                } else {
+                    cIdx--;
+                    typedEl.textContent = word.slice(0, cIdx);
+                    if (cIdx === 0) { deleting = false; wIdx = (wIdx + 1) % words.length; setTimeout(typeStep, 320); return; }
+                    setTimeout(typeStep, 45);
+                }
+            }
+            setTimeout(typeStep, 1200);
+        }
+
+        /* ====================================================
+           3D TILT HELPER
+           ==================================================== */
+        function addTilt(el, maxDeg, liftPx) {
+            if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+            el.addEventListener('mousemove', function (e) {
+                var r  = el.getBoundingClientRect();
+                var rx = ((e.clientY - r.top  - r.height / 2) / (r.height / 2)) * -maxDeg;
+                var ry = ((e.clientX - r.left - r.width  / 2) / (r.width  / 2)) *  maxDeg;
+                el.style.transform = 'translateY(-' + liftPx + 'px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+            });
+            el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+        }
+        var heroWrap = document.querySelector('.hero-visual-wrap');
+        if (heroWrap) addTilt(heroWrap, 10, 4);
+        document.querySelectorAll('.case-card').forEach(function (c)     { addTilt(c, 6, 8); });
+        document.querySelectorAll('.timeline-item').forEach(function (t) { addTilt(t, 5, 6); });
+
+        /* ====================================================
+           MAGNETIC BUTTONS
+           ==================================================== */
+        if (isFine) {
+            document.querySelectorAll('.mag-wrap').forEach(function (wrap) {
+                var btn = wrap.querySelector('.btn, button');
+                if (!btn) return;
+                wrap.addEventListener('mousemove', function (e) {
+                    var r   = wrap.getBoundingClientRect();
+                    var dx  = e.clientX - (r.left + r.width  / 2);
+                    var dy  = e.clientY - (r.top  + r.height / 2);
+                    btn.style.transform = 'translate(' + dx * 0.28 + 'px,' + dy * 0.28 + 'px)';
+                });
+                wrap.addEventListener('mouseleave', function () {
+                    btn.style.transform = '';
+                    btn.style.transition = 'transform 0.5s cubic-bezier(0.16,1,0.3,1)';
+                    setTimeout(function () { btn.style.transition = ''; }, 500);
+                });
+            });
+        }
+
+        /* ====================================================
+           COUNT-UP STATS
+           ==================================================== */
+        var statEls = document.querySelectorAll('.stat-num[data-count]');
+        if ('IntersectionObserver' in window && statEls.length) {
+            var stObs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    var el = e.target, end = parseInt(el.getAttribute('data-count'), 10);
+                    var start = performance.now(), dur = 1600;
+                    stObs.unobserve(el);
+                    (function tick(now) {
+                        var p = Math.min((now - start) / dur, 1);
+                        p = 1 - Math.pow(1 - p, 3);
+                        el.textContent = Math.round(p * end) + (end === 100 ? '%' : '+');
+                        if (p < 1) requestAnimationFrame(tick);
+                    })(start);
+                });
+            }, { threshold: 0.5 });
+            statEls.forEach(function (el) { stObs.observe(el); });
+        }
+
+        /* ====================================================
+           SKILL BARS ANIMATION
+           ==================================================== */
+        var skillFills = document.querySelectorAll('.skill-fill[data-width]');
+        if ('IntersectionObserver' in window && skillFills.length) {
+            var skObs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    e.target.style.width = e.target.getAttribute('data-width') + '%';
+                    skObs.unobserve(e.target);
+                });
+            }, { threshold: 0.3 });
+            skillFills.forEach(function (el) { skObs.observe(el); });
+        }
+
+        /* ====================================================
+           CONTACT FORM — Formspree async submit
+           ==================================================== */
+        var form    = document.getElementById('contact-form');
+        var formBtn = document.getElementById('form-btn');
+        var formSt  = document.getElementById('form-status');
+        if (form && formBtn && formSt) {
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                var data = new FormData(form);
+                // Basic validation
+                if (!data.get('name') || !data.get('email') || !data.get('message')) {
+                    formSt.textContent = '⚠ Please fill in all required fields.';
+                    formSt.className = 'error';
+                    return;
+                }
+                formBtn.textContent = 'Sending…';
+                formBtn.disabled = true;
+                formSt.textContent = 'Transmitting…';
+                formSt.className = 'sending';
+                try {
+                    var res = await fetch(form.action, {
+                        method: 'POST',
+                        body: data,
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    if (res.ok) {
+                        formSt.textContent = '✓ Message sent! I\'ll reply within 24 hours.';
+                        formSt.className = 'success';
+                        form.reset();
+                        showToast('✓ Message sent successfully!');
+                    } else {
+                        throw new Error('Server error');
+                    }
+                } catch (err) {
+                    formSt.textContent = '✗ Failed to send. Email me directly at mohamedwasim9698@gmail.com';
+                    formSt.className = 'error';
+                }
+                formBtn.textContent = 'Send Message →';
+                formBtn.disabled = false;
+            });
+        }
+
+        /* ====================================================
+           THREE.JS WEBGL HERO BACKGROUND
+           Animated wireframe geometric mesh
+           ==================================================== */
+        (function initWebGL() {
+            if (typeof THREE === 'undefined') return;
+            var canvas = document.getElementById('webgl-canvas');
+            if (!canvas) return;
+
+            var W = canvas.offsetWidth, H = canvas.offsetHeight;
+            var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+            renderer.setSize(W, H);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setClearColor(0x000000, 0);
+
+            var scene  = new THREE.Scene();
+            var camera = new THREE.PerspectiveCamera(55, W / H, 0.1, 100);
+            camera.position.z = 4;
+
+            // Wireframe icosahedron
+            var geo1  = new THREE.IcosahedronGeometry(1.3, 1);
+            var mat1  = new THREE.MeshBasicMaterial({ color: 0xC9952F, wireframe: true, opacity: 0.18, transparent: true });
+            var mesh1 = new THREE.Mesh(geo1, mat1);
+            scene.add(mesh1);
+
+            // Inner octahedron
+            var geo2  = new THREE.OctahedronGeometry(0.7, 0);
+            var mat2  = new THREE.MeshBasicMaterial({ color: 0xE0B055, wireframe: true, opacity: 0.22, transparent: true });
+            var mesh2 = new THREE.Mesh(geo2, mat2);
+            scene.add(mesh2);
+
+            // Outer torus
+            var geo3  = new THREE.TorusGeometry(2.1, 0.012, 8, 80);
+            var mat3  = new THREE.MeshBasicMaterial({ color: 0x8C5F18, opacity: 0.14, transparent: true });
+            var mesh3 = new THREE.Mesh(geo3, mat3);
+            mesh3.rotation.x = Math.PI / 3;
+            scene.add(mesh3);
+
+            // Second torus (perpendicular)
+            var geo4  = new THREE.TorusGeometry(1.7, 0.008, 8, 70);
+            var mat4  = new THREE.MeshBasicMaterial({ color: 0xC9952F, opacity: 0.1, transparent: true });
+            var mesh4 = new THREE.Mesh(geo4, mat4);
+            mesh4.rotation.y = Math.PI / 4;
+            scene.add(mesh4);
+
+            // Mouse parallax
+            var mmx = 0, mmy = 0;
+            document.addEventListener('mousemove', function (e) {
+                mmx = (e.clientX / window.innerWidth  - 0.5) * 0.6;
+                mmy = (e.clientY / window.innerHeight - 0.5) * 0.4;
+            }, { passive: true });
+
+            window.addEventListener('resize', function () {
+                W = canvas.offsetWidth; H = canvas.offsetHeight;
+                renderer.setSize(W, H);
+                camera.aspect = W / H;
+                camera.updateProjectionMatrix();
+            }, { passive: true });
+
+            var clock = new THREE.Clock();
+            (function animate() {
+                requestAnimationFrame(animate);
+                var t = clock.getElapsedTime();
+                mesh1.rotation.y = t * 0.08 + mmx * 0.5;
+                mesh1.rotation.x = t * 0.05 + mmy * 0.3;
+                mesh2.rotation.y = -t * 0.14;
+                mesh2.rotation.z = t * 0.09;
+                mesh3.rotation.z = t * 0.04;
+                mesh4.rotation.x = t * 0.06;
+                camera.position.x += (mmx * 0.3 - camera.position.x) * 0.05;
+                camera.position.y += (-mmy * 0.2 - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
+                renderer.render(scene, camera);
+            })();
+        })();
+
+        /* ====================================================
+           GOLD PARTICLE NETWORK (Canvas 2D)
+           ==================================================== */
+        (function initParticles() {
+            var canvas = document.getElementById('particle-canvas');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            var hero = canvas.closest('.hero') || canvas.parentElement;
+            var W, H, pts = [];
+
+            function resize() { W = canvas.width = hero.offsetWidth; H = canvas.height = hero.offsetHeight; }
+            resize();
+            window.addEventListener('resize', resize, { passive: true });
+
+            var pals = [[224,176,85],[201,149,47],[255,210,120],[140,95,24]];
+            for (var i = 0; i < 55; i++) {
+                var c = pals[Math.floor(Math.random() * pals.length)];
+                pts.push({ x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.6+0.3,
+                    vx: (Math.random()-0.5)*0.22, vy: (Math.random()-0.5)*0.22-0.08,
+                    a: Math.random()*0.4+0.08, da: (Math.random()>0.5?1:-1)*0.003, rgb: c[0]+','+c[1]+','+c[2] });
             }
 
-            // High efficiency Intersection Observer logic
-            var revealEls = document.querySelectorAll('.reveal');
-            if ('IntersectionObserver' in window) {
-                var observer = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('is-visible');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.12 });
-                revealEls.forEach(function (el) { observer.observe(el); });
-            } else {
-                revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+            var pmx=0, pmy=0;
+            if (hero) {
+                hero.addEventListener('mousemove', function(e){ var r=hero.getBoundingClientRect(); pmx=((e.clientX-r.left)/r.width-0.5)*16; pmy=((e.clientY-r.top)/r.height-0.5)*10; }, {passive:true});
+                hero.addEventListener('mouseleave', function(){ pmx=0; pmy=0; });
             }
+
+            (function animP() {
+                ctx.clearRect(0, 0, W, H);
+                pts.forEach(function(p) {
+                    p.x+=p.vx+pmx*0.007; p.y+=p.vy+pmy*0.007; p.a+=p.da;
+                    if(p.a<0.04||p.a>0.6) p.da*=-1;
+                    if(p.y<-10){p.y=H+10;p.x=Math.random()*W;} if(p.y>H+10){p.y=-10;p.x=Math.random()*W;}
+                    if(p.x<-10) p.x=W+10; if(p.x>W+10) p.x=-10;
+                    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+                    ctx.fillStyle='rgba('+p.rgb+','+p.a+')'; ctx.fill();
+                });
+                for(var i=0;i<pts.length;i++) for(var j=i+1;j<pts.length;j++){
+                    var dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+                    if(d<85){ ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y);
+                        ctx.strokeStyle='rgba(201,149,47,'+(0.08*(1-d/85))+')'; ctx.lineWidth=0.5; ctx.stroke(); }
+                }
+                requestAnimationFrame(animP);
+            })();
         })();
+
+    })();
     </script>
 
 </body>

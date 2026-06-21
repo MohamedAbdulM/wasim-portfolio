@@ -88,6 +88,7 @@
         html {
             scroll-behavior: smooth;
             background-color: var(--ink-deep);
+            overflow-x: hidden;
         }
 
         body {
@@ -97,6 +98,7 @@
             background: var(--ink-deep);
             -webkit-font-smoothing: antialiased;
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
         img {
@@ -211,10 +213,12 @@
             box-shadow: 0 4px 20px var(--gold-glow);
         }
 
-        .btn-primary:hover {
-            background: var(--text-on-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 24px rgba(255, 255, 255, 0.1);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-primary:hover {
+                background: var(--text-on-dark);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 24px rgba(255, 255, 255, 0.1);
+            }
         }
 
         .btn-outline {
@@ -223,11 +227,13 @@
             backdrop-filter: blur(4px);
         }
 
-        .btn-outline:hover {
-            border-color: var(--gold-bright);
-            color: var(--gold-bright);
-            background: var(--gold-glow);
-            transform: translateY(-2px);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-outline:hover {
+                border-color: var(--gold-bright);
+                color: var(--gold-bright);
+                background: var(--gold-glow);
+                transform: translateY(-2px);
+            }
         }
 
         .btn-outline.on-light {
@@ -241,14 +247,20 @@
             color: var(--gold-deep);
         }
 
-        /* Scroll Animation Setup */
+        /* Scroll Animation Setup — hero only */
         .reveal {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Only hero section children animate */
+        #top .reveal {
             opacity: 0;
             transform: translateY(24px);
             transition: opacity .8s cubic-bezier(0.16, 1, 0.3, 1), transform .8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .reveal.is-visible {
+        #top .reveal.is-visible {
             opacity: 1;
             transform: none;
         }
@@ -366,9 +378,27 @@
    HERO HERO SYSTEM
    ============================================ */
         .hero {
+            position: relative;
+            overflow: hidden;
             padding-top: var(--space-7);
             padding-bottom: var(--space-7);
             background: radial-gradient(circle at 80% 20%, var(--paper) 0%, var(--ink-deep) 70%);
+        }
+
+        #webgl-canvas,
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
         }
 
         .hero-grid {
@@ -544,11 +574,13 @@
             padding-top: var(--space-5);
             padding-bottom: var(--space-5);
             border-bottom: 1px solid rgba(14, 27, 43, 0.08);
-            transition: transform 0.2s ease;
+            transition: background 0.2s ease;
         }
 
-        .ledger-row:hover {
-            transform: translateX(8px);
+        @media (hover: hover) and (pointer: fine) {
+            .ledger-row:hover {
+                transform: translateX(8px);
+            }
         }
 
         @media (min-width:780px) {
@@ -666,7 +698,7 @@
             padding: var(--space-5);
             border-radius: var(--radius-premium);
             position: relative;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
             overflow: hidden;
         }
 
@@ -683,10 +715,12 @@
             transition: transform 0.3s ease;
         }
 
-        .case-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(224, 176, 85, 0.3);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        @media (hover: hover) and (pointer: fine) {
+            .case-card:hover {
+                transform: translateY(-6px);
+                border-color: rgba(224, 176, 85, 0.3);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            }
         }
 
         .case-card:hover::before {
@@ -915,10 +949,8 @@
         }
 
         /* ============================================
-           HERO SECTION — FULL SCENE
+           HERO SECTION — FULL SCENE (see hero CSS block above)
            ============================================ */
-        .hero { position: relative; overflow: hidden; }
-        .hero .container { position: relative; z-index: 1; }
 
         /* Animated mesh gradient background */
         .hero::after {
@@ -976,14 +1008,9 @@
             cursor: crosshair;
         }
 
-        /* Case cards — perspective on wrapper grid */
-        .case-grid { perspective: 1200px; }
+        /* Case cards */
         .case-card {
-            transform-style: preserve-3d;
-            will-change: transform;
-            transition: transform 0.4s cubic-bezier(0.16,1,0.3,1),
-                        box-shadow 0.4s ease,
-                        border-color 0.3s ease;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
         }
         .case-card:hover {
             border-color: rgba(224,176,85,0.35);
@@ -992,15 +1019,9 @@
                         inset 0 1px 0 rgba(255,255,255,0.04);
         }
 
-        /* Timeline — perspective on grid wrapper */
-        .timeline { perspective: 1000px; }
+        /* Timeline */
         .timeline-item {
-            transform-style: preserve-3d;
-            will-change: transform;
-            transition: transform 0.4s cubic-bezier(0.16,1,0.3,1),
-                        border-color 0.3s ease,
-                        background 0.3s ease,
-                        box-shadow 0.3s ease;
+            transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
         }
         .timeline-item:hover {
             background: rgba(255,255,255,0.04);
@@ -1095,28 +1116,30 @@
            CONTACT LIST ROW HOVER
            ============================================ */
         .contact-list li {
-            transition: transform 0.22s ease, background 0.22s ease, padding-left 0.22s ease;
+            transition: background 0.22s ease, padding-left 0.22s ease;
             border-radius: 6px;
             padding-left: 8px; padding-right: 8px;
         }
-        .contact-list li:hover {
-            transform: translateX(8px);
-            background: rgba(224,176,85,0.05);
-            padding-left: 14px;
+        @media (hover: hover) and (pointer: fine) {
+            .contact-list li:hover {
+                transform: translateX(8px);
+                background: rgba(224,176,85,0.05);
+                padding-left: 14px;
+            }
         }
 
         /* ============================================
            LEDGER ROW — MAGNETIC SLIDE
            ============================================ */
         .ledger-row {
-            transition: transform 0.3s cubic-bezier(0.16,1,0.3,1),
-                        background 0.3s ease,
-                        border-color 0.3s ease;
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
-        .ledger-row:hover {
-            transform: translateX(10px);
-            background: rgba(201,149,47,0.025);
-            border-color: rgba(201,149,47,0.15);
+        @media (hover: hover) and (pointer: fine) {
+            .ledger-row:hover {
+                transform: translateX(10px);
+                background: rgba(201,149,47,0.025);
+                border-color: rgba(201,149,47,0.15);
+            }
         }
 
         /* ============================================
@@ -1375,6 +1398,12 @@
         body.cursor-hover #cur-ring { width:56px; height:56px; border-color:rgba(224,176,85,0.9); }
         @media (max-width:860px) { #cur-dot,#cur-ring { display:none; } }
 
+        /* Cursor — light mode */
+        body.light-mode #cur-dot { background: var(--gold-deep); }
+        body.light-mode #cur-ring { border-color: rgba(140,95,24,0.5); }
+        body.light-mode.cursor-hover #cur-dot  { background: var(--ink-deep); }
+        body.light-mode.cursor-hover #cur-ring { border-color: rgba(140,95,24,0.85); }
+
         /* ============================================
            DARK / LIGHT MODE TOGGLE
            ============================================ */
@@ -1395,32 +1424,113 @@
         }
         #theme-toggle:hover { transform: scale(1.12) rotate(15deg); border-color: var(--gold-bright); }
 
-        /* Light mode overrides */
+        /* ============================================
+           LIGHT MODE — FULL OVERRIDES (high contrast)
+           ============================================ */
         body.light-mode {
-            --ink-deep: #F0EDE6;
-            --ink: #E8E4DC;
+            --ink-deep: #F5F2EB;
+            --ink: #EAE6DD;
             --paper: #FFFFFF;
-            --text-on-dark: #111822;
-            --text-on-dark-soft: #475569;
-            --border-on-dark: rgba(14,27,43,0.12);
-            background: #F0EDE6;
+            --text-on-dark: #0D1520;
+            --text-on-dark-soft: #1E293B;
+            --border-on-dark: rgba(14,27,43,0.15);
+            background: #F5F2EB;
+            color: #1E293B;
         }
+
+        /* Nav */
         body.light-mode header.nav {
-            background: rgba(240,237,230,0.88);
+            background: rgba(245,242,235,0.95);
+            border-bottom-color: rgba(14,27,43,0.12);
         }
+        body.light-mode .nav-links a      { color: #1E293B !important; }
+        body.light-mode .nav-links a:hover { color: #0D1520 !important; }
+        body.light-mode .mobile-menu {
+            background: #EAE6DD;
+            border-bottom-color: rgba(14,27,43,0.12);
+        }
+        body.light-mode .mobile-menu a    { color: #1E293B !important; }
+        body.light-mode .nav-cta          { border-color: rgba(14,27,43,0.25) !important; color: #0D1520 !important; }
+        body.light-mode .btn-outline      { border-color: rgba(14,27,43,0.3) !important; color: #0D1520 !important; }
+        body.light-mode .btn-primary      { background: var(--gold-deep) !important; color: #fff !important; }
+
+        /* Hero */
         body.light-mode .hero {
-            background: radial-gradient(circle at 80% 20%, #E8E4DC 0%, #F0EDE6 70%);
+            background: radial-gradient(circle at 80% 20%, #EAE6DD 0%, #F5F2EB 70%);
         }
-        body.light-mode .section-dark {
-            background: #E2DDCE;
-        }
-        body.light-mode footer {
-            background: #E2DDCE;
-        }
-        body.light-mode #theme-toggle {
-            background: #fff;
-            border-color: rgba(14,27,43,0.15);
-        }
+        body.light-mode .hero h2           { color: #0D1520 !important; }
+        body.light-mode .hero h2 em        { color: var(--gold-deep) !important; }
+        body.light-mode .hero-sub          { color: #1E293B !important; }
+        body.light-mode .tech-strip        { color: #334155 !important; border-top-color: rgba(14,27,43,0.15); }
+        body.light-mode .tech-strip span   { color: var(--gold-deep) !important; background: rgba(140,95,24,0.08) !important; border-color: rgba(140,95,24,0.2) !important; }
+        body.light-mode .hero-stats        { border-top-color: rgba(14,27,43,0.15); }
+        body.light-mode .stat-num          { color: var(--gold-deep) !important; }
+        body.light-mode .stat-label        { color: #475569 !important; }
+        body.light-mode .avail-badge       { color: #15803d !important; background: rgba(21,128,61,0.08) !important; border-color: rgba(21,128,61,0.25) !important; }
+        body.light-mode .avail-badge::before { background: #15803d !important; }
+        body.light-mode .eyebrow           { color: var(--gold-deep) !important; }
+        body.light-mode .eyebrow::before   { background: var(--gold-deep) !important; }
+
+        /* About section */
+        body.light-mode .about             { background: #FFFFFF; }
+        body.light-mode .about h2          { color: #0D1520 !important; }
+        body.light-mode .about p           { color: #1E293B !important; }
+
+        /* Services section */
+        body.light-mode .section-tint      { background: #EEE9DF; }
+        body.light-mode .section-tint h2   { color: #0D1520 !important; }
+        body.light-mode .ledger-code       { color: var(--gold-deep) !important; background: rgba(140,95,24,0.1) !important; }
+        body.light-mode .ledger-row h3     { color: #0D1520 !important; }
+        body.light-mode .ledger-row p      { color: #334155 !important; }
+
+        /* Process / dark sections */
+        body.light-mode .section-dark      { background: #DDD8CE; }
+        body.light-mode .section-dark h2   { color: #0D1520 !important; }
+        body.light-mode .section-dark p    { color: #1E293B !important; }
+        body.light-mode .section-head p    { color: #334155 !important; }
+        body.light-mode .timeline-item h3  { color: #0D1520 !important; }
+        body.light-mode .timeline-item p   { color: #334155 !important; }
+        body.light-mode .timeline-num      { background: rgba(140,95,24,0.12) !important; color: var(--gold-deep) !important; border-color: rgba(140,95,24,0.3) !important; }
+
+        /* Case cards */
+        body.light-mode .case-card         { background: #F5F2EB !important; border-color: rgba(14,27,43,0.15) !important; }
+        body.light-mode .case-card h3      { color: #0D1520 !important; }
+        body.light-mode .case-field-label  { color: var(--gold-deep) !important; }
+        body.light-mode .case-field p      { color: #334155 !important; }
+
+        /* Skills */
+        body.light-mode .skills-section    { background: #EAE6DD !important; border-color: rgba(14,27,43,0.12) !important; }
+        body.light-mode .skill-name        { color: #0D1520 !important; }
+        body.light-mode .skill-pct         { color: var(--gold-deep) !important; }
+        body.light-mode .skill-track       { background: rgba(14,27,43,0.1) !important; }
+
+        /* Contact */
+        body.light-mode #work              { background: #DDD8CE !important; }
+        body.light-mode #work h2,
+        body.light-mode #work .eyebrow     { color: #0D1520 !important; }
+        body.light-mode .contact           { background: #DDD8CE !important; }
+        body.light-mode .contact h2        { color: #0D1520 !important; }
+        body.light-mode .contact-sub       { color: #1E293B !important; }
+        body.light-mode .contact-list .label { color: #475569 !important; }
+        body.light-mode .contact-list a,
+        body.light-mode .contact-list .value { color: #0D1520 !important; }
+        body.light-mode .contact-list li   { border-bottom-color: rgba(14,27,43,0.1) !important; }
+        body.light-mode .cf-field label    { color: var(--gold-deep) !important; }
+        body.light-mode .cf-field input,
+        body.light-mode .cf-field textarea,
+        body.light-mode .cf-field select   { background: #FFFFFF !important; border-color: rgba(14,27,43,0.2) !important; color: #0D1520 !important; }
+        body.light-mode .cf-field input::placeholder,
+        body.light-mode .cf-field textarea::placeholder { color: #94A3B8 !important; }
+        body.light-mode .cf-field select option { background: #fff; color: #0D1520; }
+
+        /* Footer */
+        body.light-mode footer             { background: #CCC7BC !important; border-top-color: rgba(14,27,43,0.12) !important; color: #334155 !important; }
+        body.light-mode .footer-inner      { color: #334155 !important; }
+        body.light-mode .footer-inner a    { color: #334155 !important; }
+        body.light-mode .footer-inner a:hover { color: var(--gold-deep) !important; }
+
+        /* Theme toggle */
+        body.light-mode #theme-toggle      { background: #fff !important; border-color: rgba(14,27,43,0.2) !important; color: var(--gold-deep) !important; }
 
         /* ============================================
            THREE.JS WEBGL CANVAS (hero bg)
@@ -1765,7 +1875,7 @@
         <section class="about pad on-light" id="about">
             <div class="container about-grid">
                 <div class="monogram" aria-hidden="true">W</div>
-                <div class="reveal">
+                <div class="">
                     <p class="eyebrow">About Me</p>
                     <h2>Making web development simple and stress-free for you</h2>
                     <p>Hi, I’m Mohamed Wasim. I am a professional web developer who loves building websites that not
@@ -1780,12 +1890,12 @@
         <!-- ============ SERVICES SECTION ============ -->
         <section class="section-tint pad on-light" id="services">
             <div class="container">
-                <div class="section-head reveal">
+                <div class="section-head">
                     <p class="eyebrow">What I Do</p>
                     <h2>Services I Offer</h2>
                 </div>
                 <div class="ledger">
-                    <div class="ledger-row reveal">
+                    <div class="ledger-row">
                         <span class="ledger-code">SRV&#8209;01</span>
                         <div>
                             <h3>WordPress & E-Commerce Websites</h3>
@@ -1793,7 +1903,7 @@
                                 and online stores (WooCommerce) that want to sell products online seamlessly.</p>
                         </div>
                     </div>
-                    <div class="ledger-row reveal">
+                    <div class="ledger-row">
                         <span class="ledger-code">SRV&#8209;02</span>
                         <div>
                             <h3>Custom Web Development (PHP)</h3>
@@ -1801,7 +1911,7 @@
                                 using PHP, ensuring your site does exactly what your business requires.</p>
                         </div>
                     </div>
-                    <div class="ledger-row reveal">
+                    <div class="ledger-row">
                         <span class="ledger-code">SRV&#8209;03</span>
                         <div>
                             <h3>Python Automation & Scripts</h3>
@@ -1816,32 +1926,32 @@
         <!-- ============ SKILLS SECTION ============ -->
         <section class="skills-section pad" id="skills">
             <div class="container">
-                <div class="section-head reveal">
+                <div class="section-head">
                     <p class="eyebrow">Technical Proficiency</p>
                     <h2 style="color:var(--text-on-dark);">Skills & Expertise</h2>
                 </div>
                 <div class="skills-grid">
-                    <div class="skill-item reveal">
+                    <div class="skill-item">
                         <div class="skill-head"><span class="skill-name">PHP / Laravel</span><span class="skill-pct">92%</span></div>
                         <div class="skill-track"><div class="skill-fill" data-width="92"></div></div>
                     </div>
-                    <div class="skill-item reveal">
+                    <div class="skill-item">
                         <div class="skill-head"><span class="skill-name">WordPress / WooCommerce</span><span class="skill-pct">95%</span></div>
                         <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
                     </div>
-                    <div class="skill-item reveal">
+                    <div class="skill-item">
                         <div class="skill-head"><span class="skill-name">Python / Automation</span><span class="skill-pct">88%</span></div>
                         <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
                     </div>
-                    <div class="skill-item reveal">
+                    <div class="skill-item">
                         <div class="skill-head"><span class="skill-name">MySQL / Database</span><span class="skill-pct">90%</span></div>
                         <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
                     </div>
-                    <div class="skill-item reveal">
+                    <div class="skill-item">
                         <div class="skill-head"><span class="skill-name">REST APIs / Integration</span><span class="skill-pct">85%</span></div>
                         <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
                     </div>
-                    <div class="skill-item reveal">
+                    <div class="skill-item">
                         <div class="skill-head"><span class="skill-name">AI / OpenAI Integration</span><span class="skill-pct">80%</span></div>
                         <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
                     </div>
@@ -1852,30 +1962,30 @@
         <!-- ============ PROCESS SECTION ============ -->
         <section class="section-dark pad" id="process">
             <div class="container">
-                <div class="section-head reveal">
+                <div class="section-head">
                     <p class="eyebrow">How It Works</p>
                     <h2>My 4-Step Process</h2>
                 </div>
                 <div class="timeline">
-                    <div class="timeline-item reveal">
+                    <div class="timeline-item">
                         <span class="timeline-num">01 /</span>
                         <h3>Discovery & Planning</h3>
                         <p>We talk about your business goals, your brand, and what you want your website to achieve. We
                             create a clear plan before writing any code.</p>
                     </div>
-                    <div class="timeline-item reveal">
+                    <div class="timeline-item">
                         <span class="timeline-num">02 /</span>
                         <h3>Design & Layout</h3>
                         <p>I design a clean, modern structure focused on user experience, ensuring your visitors have a
                             smooth journey across all devices.</p>
                     </div>
-                    <div class="timeline-item reveal">
+                    <div class="timeline-item">
                         <span class="timeline-num">03 /</span>
                         <h3>Clean Development</h3>
                         <p>I build your website using WordPress, PHP, or Python with optimized, clean code so that your
                             site loads lightning fast and stays secure.</p>
                     </div>
-                    <div class="timeline-item reveal">
+                    <div class="timeline-item">
                         <span class="timeline-num">04 /</span>
                         <h3>Testing & Launch</h3>
                         <p>I thoroughly test everything on a private link. Once you approve it, we launch it to the
@@ -1886,15 +1996,15 @@
         </section>
 
         <!-- ============ WORK SECTION ============ -->
-        <section class="pad" style="background: var(--ink-deep);" id="work">
+        <section class="pad section-dark" id="work">
             <div class="container">
-                <div class="section-head reveal">
+                <div class="section-head">
                     <p class="eyebrow">My Portfolio</p>
                     <h2>Featured Projects</h2>
                 </div>
                 <div class="case-grid">
                     <!-- Project 1: High-Conversion E-Commerce -->
-                    <article class="case-card reveal">
+                    <article class="case-card">
                         <h3>E-Commerce Performance Architecture</h3>
                         <div class="case-field">
                             <span class="case-field-label">Platform & Tech</span>
@@ -1914,7 +2024,7 @@
                     </article>
 
                     <!-- Project 2: Smart Business Automation -->
-                    <article class="case-card reveal">
+                    <article class="case-card">
                         <h3>Automated Lead Management System</h3>
                         <div class="case-field">
                             <span class="case-field-label">Platform & Tech</span>
@@ -1935,7 +2045,7 @@
                     </article>
 
                     <!-- Project 3: AI-Powered Smart System -->
-                    <article class="case-card reveal">
+                    <article class="case-card">
                         <h3>AI-Powered Content & Lead Automation</h3>
                         <div class="case-field">
                             <span class="case-field-label">Platform & Tech</span>
@@ -1956,7 +2066,7 @@
                     </article>
 
                     <!-- Project 4: Ultimate AI SaaS Dashboard -->
-                    <article class="case-card reveal">
+                    <article class="case-card">
                         <h3>AI-Driven Competitor Intelligence Platform</h3>
                         <div class="case-field">
                             <span class="case-field-label">Platform & Tech</span>
@@ -1984,7 +2094,7 @@
         <!-- ============ CONTACT SECTION ============ -->
         <section class="section-dark pad contact" id="contact">
             <div class="container contact-grid">
-                <div class="reveal">
+                <div class="">
                     <p class="eyebrow">FIG. 06 — Let's Work Together</p>
                     <h2>Have a project in mind? Let's talk.</h2>
                     <p class="contact-sub">Whether you want to build a new website from scratch, add smart AI tools, or automate your business workflow, I am here to help you build it perfectly.</p>
@@ -1995,8 +2105,12 @@
                         <li><span class="label">Professional Network</span><a href="#">linkedin.com/in/wasim</a></li>
                     </ul>
                 </div>
-                <div class="reveal">
-                    <!-- Working contact form via Formspree — replace YOUR_FORM_ID after signup at formspree.io -->
+                <div class="">
+                    <!-- ⚠ ACTION REQUIRED: Replace YOUR_FORM_ID below.
+                         1. Go to https://formspree.io → Sign up free
+                         2. Create a new form → copy the form ID (looks like: xpwzabcd)
+                         3. Replace YOUR_FORM_ID with that ID
+                    -->
                     <form id="contact-form" class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
                         <div class="form-row">
                             <div class="cf-field">
@@ -2076,18 +2190,30 @@
         }
 
         /* ====================================================
-           SCROLL REVEAL
+           SCROLL REVEAL — hero section only
+           All other sections: show immediately (no movement)
            ==================================================== */
-        var revealEls = document.querySelectorAll('.reveal');
-        if ('IntersectionObserver' in window) {
+        var heroSection = document.getElementById('top');
+        var revealEls   = document.querySelectorAll('.reveal');
+
+        revealEls.forEach(function (el) {
+            // If element is NOT inside the hero section, show it immediately
+            if (!heroSection || !heroSection.contains(el)) {
+                el.classList.add('is-visible');
+            }
+        });
+
+        // Animate only hero section reveals on scroll
+        var heroReveals = heroSection ? heroSection.querySelectorAll('.reveal') : [];
+        if ('IntersectionObserver' in window && heroReveals.length) {
             var revObs = new IntersectionObserver(function (entries) {
                 entries.forEach(function (e) {
                     if (e.isIntersecting) { e.target.classList.add('is-visible'); revObs.unobserve(e.target); }
                 });
             }, { threshold: 0.1 });
-            revealEls.forEach(function (el) { revObs.observe(el); });
+            heroReveals.forEach(function (el) { revObs.observe(el); });
         } else {
-            revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+            heroReveals.forEach(function (el) { el.classList.add('is-visible'); });
         }
 
         /* ====================================================
@@ -2203,8 +2329,7 @@
         }
         var heroWrap = document.querySelector('.hero-visual-wrap');
         if (heroWrap) addTilt(heroWrap, 10, 4);
-        document.querySelectorAll('.case-card').forEach(function (c)     { addTilt(c, 6, 8); });
-        document.querySelectorAll('.timeline-item').forEach(function (t) { addTilt(t, 5, 6); });
+        /* tilt removed from case-card and timeline-item — causes jump on scroll/touch */
 
         /* ====================================================
            MAGNETIC BUTTONS
